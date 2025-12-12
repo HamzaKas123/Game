@@ -1,0 +1,36 @@
+<view class="container">
+  <canvas type="2d" id="gameCanvas" class="game-canvas" bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onTouchEnd"></canvas>
+  
+  <!-- Start Screen -->
+  <cover-view class="start-screen" wx:if="{{!gameStarted && !gameOver}}">
+    <cover-view class="game-title">SPACE</cover-view>
+    <cover-view class="game-title-sub">SHOOTER</cover-view>
+    <cover-view class="start-instructions">Touch to move • Auto-fire enabled</cover-view>
+    <cover-view class="start-btn" catchtap="beginGame">START GAME</cover-view>
+    <cover-view class="highscore-display" wx:if="{{highScore > 0}}">Best Score: {{highScore}}</cover-view>
+  </cover-view>
+
+  <!-- HUD (only during gameplay) -->
+  <cover-view class="hud" wx:if="{{gameStarted && !gameOver}}">
+    <cover-view class="hud-left">
+      <cover-view class="score-label">SCORE</cover-view>
+      <cover-view class="score-value">{{score}}</cover-view>
+    </cover-view>
+    <cover-view class="hud-center">
+      <cover-view class="level-badge">LVL {{level}}</cover-view>
+    </cover-view>
+    <cover-view class="hud-right">
+      <cover-view class="highscore-label">BEST</cover-view>
+      <cover-view class="highscore-value">{{highScore}}</cover-view>
+    </cover-view>
+  </cover-view>
+
+  <!-- Game Over Modal -->
+  <cover-view class="game-over-modal" wx:if="{{gameOver}}">
+    <cover-view class="game-over-title">GAME OVER</cover-view>
+    <cover-view class="game-over-score">Score: {{score}}</cover-view>
+    <cover-view class="game-over-level">Level Reached: {{level}}</cover-view>
+    <cover-view class="game-over-highscore" wx:if="{{score >= highScore}}">🏆 NEW HIGH SCORE! 🏆</cover-view>
+    <cover-view class="restart-btn" catchtap="restartGame">PLAY AGAIN</cover-view>
+  </cover-view>
+</view>
